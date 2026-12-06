@@ -2,4 +2,15 @@
 
 /* Official token contract section */
 .token-section{padding-top:10px;padding-bottom:85px}.token-card{display:grid;grid-template-columns:1fr 220px;gap:30px;align-items:center;padding:34px;border:1px solid #70551f;border-radius:14px;background:radial-gradient(ellipse at 85% 50%,#3c2c10 0%,#17140e 38%,#101216 78%)}.token-copy h2{font-family:var(--display);font-size:clamp(32px,4vw,45px);letter-spacing:-2px;margin:12px 0}.token-copy h2 span{color:var(--yellow)}.token-copy>p{color:#a2a8b2;font-size:12px;line-height:1.8;max-width:680px}.token-label{font-size:9px;letter-spacing:1.5px;color:#858d99;margin:22px 0 8px}.token-address-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.token-address-row code{font-size:clamp(10px,1.5vw,13px);color:#f4d78d;background:#090b0e;border:1px solid #34302a;border-radius:7px;padding:12px;overflow-wrap:anywhere}.token-address-row .small-primary{white-space:nowrap}.token-explorer{display:inline-block;color:var(--yellow);font-size:11px;margin-top:16px}.token-disclaimer{font-size:9px!important;color:#727a86!important;margin:15px 0 0!important}.token-symbol{width:170px;height:170px;border-radius:50%;border:1px solid #f3ba2f77;background:radial-gradient(circle,#493611,#16130d 68%);box-shadow:0 0 55px #f3ba2f20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--yellow)}.token-symbol span{font-size:72px;line-height:1}.token-symbol small{font-size:8px;letter-spacing:2px;margin-top:8px;color:#c6b88e}@media(max-width:700px){.token-card{grid-template-columns:1fr;padding:24px}.token-symbol{width:110px;height:110px;grid-row:1;margin:auto}.token-symbol span{font-size:48px}.token-symbol small{font-size:7px}}
-.mobile-nav.open{display:flex!important;z-index:9999!important}
+.mobile-nav.open{
+display:flex!important;
+flex-direction:column!important;
+position:absolute!important;
+top:70px!important;
+left:0!important;
+right:0!important;
+z-index:9999!important;
+background:#101216!important;
+padding:20px 24px!important;
+gap:20px!important;
+}
