@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (walletLabel) {
         walletLabel.textContent =
           accounts && accounts.length
-            ? shortAddress(accounts[0])await updateWalletBalance(accounts[0]);
+            ? shortAddress(accounts[0])
             : 'Connect Wallet';
       }
 
