@@ -17,3 +17,4 @@ Keep any existing MX/TXT records used for email.
 
 ## Prototype limitations
 This is a static frontend prototype. Wallet connection and BNB Smart Chain network switching are included, but no token contract deployment, token sale, or live AI API is implemented. Do not collect seed phrases or private keys. A production launchpad needs a secure backend for AI API keys and reviewed/audited smart contracts before real transactions.
+Testing Codex AI review.
