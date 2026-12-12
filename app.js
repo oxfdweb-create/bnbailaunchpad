@@ -171,7 +171,27 @@ await updateWalletBalance(accounts[0]);
       );
     });
   }
+  if (window.ethereum) {
+    window.ethereum.on?.('chainChanged', async function (chainId) {
+      const balanceElement = document.getElementById('walletBalance');
 
+      if (chainId !== '0x38') {
+        if (balanceElement) {
+          balanceElement.textContent = 'Switch to BNB Chain';
+          balanceElement.style.display = 'inline';
+        }
+        return;
+      }
+
+      const accounts = await window.ethereum.request({
+        method: 'eth_accounts'
+      });
+
+      if (accounts && accounts.length) {
+        await updateWalletBalance(accounts[0]);
+      }
+    });
+  }
   // Mobile navigation
   const menuButton = document.getElementById('menuButton');
   const mobileNav = document.getElementById('mobileNav');
