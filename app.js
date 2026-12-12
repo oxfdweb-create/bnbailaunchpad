@@ -169,7 +169,10 @@ startBalanceRefresh(accounts[0]);
       }
       if (accounts && accounts.length) {
   startBalanceRefresh(accounts[0]);
-} else {
+} else {if (balanceRefreshTimer) {
+  clearInterval(balanceRefreshTimer);
+  balanceRefreshTimer = null;
+}
         const balanceElement = document.getElementById('walletBalance');
         if (balanceElement) {
           balanceElement.textContent = '';
