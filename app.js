@@ -119,7 +119,6 @@ if (copyTokenButton) {
     }
   });
 }
-// BNB AI Launchpad Token Preview
 document.getElementById('previewToken')?.addEventListener('click', () => {
   const name = document.getElementById('tokenName').value.trim();
   const symbol = document.getElementById('tokenSymbol').value.trim();
