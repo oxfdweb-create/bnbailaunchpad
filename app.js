@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-  const button = document.getElementById('previewToken');
+  const button =
 
   if (!button) return;
 
