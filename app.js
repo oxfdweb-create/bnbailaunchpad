@@ -81,7 +81,19 @@ function shortAddress(address) {
     balanceElement.style.display = 'inline';
   }
 }
+  let balanceRefreshTimer;
 
+  function startBalanceRefresh(address) {
+    if (balanceRefreshTimer) {
+      clearInterval(balanceRefreshTimer);
+    }
+
+    updateWalletBalance(address);
+
+    balanceRefreshTimer = setInterval(function () {
+      updateWalletBalance(address);
+    }, 30000);
+  }
   async function connectWallet() {
     if (!window.ethereum) {
       showToast('No wallet detected. Install MetaMask or another compatible wallet.');
