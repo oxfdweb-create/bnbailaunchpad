@@ -161,8 +161,7 @@ startBalanceRefresh(accounts[0]);
 
   if (window.ethereum) {
   window.ethereum.on?.('accountsChanged', function (accounts) {
-    if (walletLabel) {
-      walletLabel.textContent =
+    
         accounts && accounts.length
           ? shortAddress(accounts[0])
           : 'Connect Wallet';
