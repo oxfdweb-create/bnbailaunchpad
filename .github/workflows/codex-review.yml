@@ -28,7 +28,8 @@ jobs:
         uses: openai/codex-action@v1
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          safety-strategy: read-only
+          safety-strategy: drop-sudo
+sandbox: read-only
           prompt: |
             Review this pull request for bugs, security risks,
             regressions, accessibility, and maintainability.
