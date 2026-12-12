@@ -142,7 +142,7 @@ function shortAddress(address) {
       if (walletLabel) {
         walletLabel.textContent = shortAddress(accounts[0]);
       }
-await updateWalletBalance(accounts[0]);
+startBalanceRefresh(accounts[0]);
       walletButton?.classList.add('connected');
       showToast('Wallet connected. No transaction was made.');
 
