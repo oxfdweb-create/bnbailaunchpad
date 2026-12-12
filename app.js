@@ -168,8 +168,8 @@ startBalanceRefresh(accounts[0]);
             : 'Connect Wallet';
       }
       if (accounts && accounts.length) {
-        updateWalletBalance(accounts[0]);
-      } else {
+  startBalanceRefresh(accounts[0]);
+} else {
         const balanceElement = document.getElementById('walletBalance');
         if (balanceElement) {
           balanceElement.textContent = '';
