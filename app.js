@@ -160,7 +160,35 @@ startBalanceRefresh(accounts[0]);
   }
 
   if (window.ethereum) {
-    window.ethereum.on?.('accountsChanged', function (accounts) {
+  window.ethereum.on?.('accountsChanged', function (accounts) {
+    if (walletLabel) {
+      walletLabel.textContent =
+        accounts && accounts.length
+          ? shortAddress(accounts[0])
+          : 'Connect Wallet';
+    }
+
+    if (accounts && accounts.length) {
+      startBalanceRefresh(accounts[0]);
+    } else {
+      if (balanceRefreshTimer) {
+        clearInterval(balanceRefreshTimer);
+        balanceRefreshTimer = null;
+      }
+
+      const balanceElement = document.getElementById('walletBalance');
+      if (balanceElement) {
+        balanceElement.textContent = '';
+        balanceElement.style.display = 'none';
+      }
+    }
+
+    walletButton?.classList.toggle(
+      'connected',
+      !!(accounts && accounts.length)
+    );
+  });
+}
       if (walletLabel) {
         walletLabel.textContent =
           accounts && accounts.length
