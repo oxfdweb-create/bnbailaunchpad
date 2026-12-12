@@ -200,7 +200,7 @@ await updateWalletBalance(accounts[0]);
       });
 
       if (accounts && accounts.length) {
-        await updateWalletBalance(accounts[0]);
+        startBalanceRefresh(accounts[0]);
       }
     });
   }
