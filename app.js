@@ -55,9 +55,30 @@ document.addEventListener('DOMContentLoaded', function () {
   const walletButton = document.getElementById('walletButton');
   const walletLabel = document.getElementById('walletLabel');
 
-  function shortAddress(address) {
-    return address.slice(0, 6) + '...' + address.slice(-4);
+  async function updateWalletBalance(address) {
+  const balanceElement = document.getElementById('walletBalance');
+  if (!balanceElement) return;
+
+  try {
+    const balance = await window.ethereum.request({
+      method: 'eth_getBalance',
+      params: [address, 'latest']
+    });
+
+    const wei = BigInt(balance);
+    const whole = wei / (10n ** 18n);
+    const fraction = (wei % (10n ** 18n))
+      .toString()
+      .padStart(18, '0')
+      .slice(0, 4);
+
+    balanceElement.textContent = `${whole}.${fraction} BNB`;
+    balanceElement.style.display = 'inline';
+  } catch (error) {
+    balanceElement.textContent = 'Balance unavailable';
+    balanceElement.style.display = 'inline';
   }
+}
 
   async function connectWallet() {
     if (!window.ethereum) {
