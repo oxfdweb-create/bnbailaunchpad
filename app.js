@@ -54,7 +54,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // Wallet connection
   const walletButton = document.getElementById('walletButton');
   const walletLabel = document.getElementById('walletLabel');
-
+function shortAddress(address) {
+  return address.slice(0, 6) + '...' + address.slice(-4);
+}
   async function updateWalletBalance(address) {
   const balanceElement = document.getElementById('walletBalance');
   if (!balanceElement) return;
