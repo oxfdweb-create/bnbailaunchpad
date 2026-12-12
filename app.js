@@ -54,33 +54,38 @@ document.addEventListener('DOMContentLoaded', function () {
   // Wallet connection
   const walletButton = document.getElementById('walletButton');
   const walletLabel = document.getElementById('walletLabel');
-function shortAddress(address) {
-  return address.slice(0, 6) + '...' + address.slice(-4);
-}
-  async function updateWalletBalance(address) {
-  const balanceElement = document.getElementById('walletBalance');
-  if (!balanceElement) return;
 
-  try {
-    const balance = await window.ethereum.request({
-      method: 'eth_getBalance',
-      params: [address, 'latest']
-    });
-
-    const wei = BigInt(balance);
-    const whole = wei / (10n ** 18n);
-    const fraction = (wei % (10n ** 18n))
-      .toString()
-      .padStart(18, '0')
-      .slice(0, 4);
-
-    balanceElement.textContent = `${whole}.${fraction} BNB`;
-    balanceElement.style.display = 'inline';
-  } catch (error) {
-    balanceElement.textContent = 'Balance unavailable';
-    balanceElement.style.display = 'inline';
+  function shortAddress(address) {
+    return address.slice(0, 6) + '...' + address.slice(-4);
   }
-}
+
+  // Read-only BNB balance
+  async function updateWalletBalance(address) {
+    const balanceElement = document.getElementById('walletBalance');
+    if (!balanceElement) return;
+
+    try {
+      const balance = await window.ethereum.request({
+        method: 'eth_getBalance',
+        params: [address, 'latest']
+      });
+
+      const wei = BigInt(balance);
+      const whole = wei / (10n ** 18n);
+      const fraction = (wei % (10n ** 18n))
+        .toString()
+        .padStart(18, '0')
+        .slice(0, 4);
+
+      balanceElement.textContent = `${whole}.${fraction} BNB`;
+      balanceElement.style.display = 'inline';
+    } catch (error) {
+      balanceElement.textContent = 'Balance unavailable';
+      balanceElement.style.display = 'inline';
+    }
+  }
+
+  // Refresh balance every 30 seconds
   let balanceRefreshTimer;
 
   function startBalanceRefresh(address) {
@@ -94,6 +99,8 @@ function shortAddress(address) {
       updateWalletBalance(address);
     }, 30000);
   }
+
+  // Connect wallet
   async function connectWallet() {
     if (!window.ethereum) {
       showToast('No wallet detected. Install MetaMask or another compatible wallet.');
@@ -107,7 +114,7 @@ function shortAddress(address) {
 
       if (!accounts || !accounts.length) return;
 
-      let chainId = await window.ethereum.request({
+      const chainId = await window.ethereum.request({
         method: 'eth_chainId'
       });
 
@@ -142,8 +149,10 @@ function shortAddress(address) {
       if (walletLabel) {
         walletLabel.textContent = shortAddress(accounts[0]);
       }
-startBalanceRefresh(accounts[0]);
+
+      startBalanceRefresh(accounts[0]);
       walletButton?.classList.add('connected');
+
       showToast('Wallet connected. No transaction was made.');
 
     } catch (error) {
@@ -159,50 +168,26 @@ startBalanceRefresh(accounts[0]);
     walletButton.addEventListener('click', connectWallet);
   }
 
+  // Detect wallet account changes
   if (window.ethereum) {
-  window.ethereum.on?.('accountsChanged', function (accounts) {
-    
-        accounts && accounts.length
-          ? shortAddress(accounts[0])
-          : 'Connect Wallet';
-    }
-
-    if (accounts && accounts.length) {
-      startBalanceRefresh(accounts[0]);
-    } else {
-      if (balanceRefreshTimer) {
-        clearInterval(balanceRefreshTimer);
-        balanceRefreshTimer = null;
-      }
-
-      const balanceElement = document.getElementById('walletBalance');
-      if (balanceElement) {
-        balanceElement.textContent = '';
-        balanceElement.style.display = 'none';
-      }
-    }
-
-    walletButton?.classList.toggle(
-      'connected',
-      !!(accounts && accounts.length)
-    );
-  });
-}
+    window.ethereum.on?.('accountsChanged', function (accounts) {
       if (walletLabel) {
         walletLabel.textContent =
           accounts && accounts.length
             ? shortAddress(accounts[0])
             : 'Connect Wallet';
       }
+
       if (accounts && accounts.length) {
-  startBalanceRefresh(accounts[0]);
-} else {
-  if (balanceRefreshTimer) {
-    clearInterval(balanceRefreshTimer);
-    balanceRefreshTimer = null;
-  }
-}
+        startBalanceRefresh(accounts[0]);
+      } else {
+        if (balanceRefreshTimer) {
+          clearInterval(balanceRefreshTimer);
+          balanceRefreshTimer = null;
+        }
+
         const balanceElement = document.getElementById('walletBalance');
+
         if (balanceElement) {
           balanceElement.textContent = '';
           balanceElement.style.display = 'none';
@@ -215,15 +200,23 @@ startBalanceRefresh(accounts[0]);
       );
     });
   }
+
+  // Detect network changes
   if (window.ethereum) {
     window.ethereum.on?.('chainChanged', async function (chainId) {
       const balanceElement = document.getElementById('walletBalance');
 
       if (chainId !== '0x38') {
+        if (balanceRefreshTimer) {
+          clearInterval(balanceRefreshTimer);
+          balanceRefreshTimer = null;
+        }
+
         if (balanceElement) {
           balanceElement.textContent = 'Switch to BNB Chain';
           balanceElement.style.display = 'inline';
         }
+
         return;
       }
 
@@ -236,6 +229,7 @@ startBalanceRefresh(accounts[0]);
       }
     });
   }
+
   // Mobile navigation
   const menuButton = document.getElementById('menuButton');
   const mobileNav = document.getElementById('mobileNav');
