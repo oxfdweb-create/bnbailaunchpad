@@ -155,6 +155,15 @@ await updateWalletBalance(accounts[0]);
             ? shortAddress(accounts[0])
             : 'Connect Wallet';
       }
+      if (accounts && accounts.length) {
+        updateWalletBalance(accounts[0]);
+      } else {
+        const balanceElement = document.getElementById('walletBalance');
+        if (balanceElement) {
+          balanceElement.textContent = '';
+          balanceElement.style.display = 'none';
+        }
+      }
 
       walletButton?.classList.toggle(
         'connected',
