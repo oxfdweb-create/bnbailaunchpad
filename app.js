@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Wallet connection
   const walletButton = document.getElementById('walletButton');
   const walletLabel = document.getElementById('walletLabel');
+const disconnectButton = document.getElementById('disconnectButton');
 
   function shortAddress(address) {
     return address.slice(0, 6) + '...' + address.slice(-4);
