@@ -227,7 +227,10 @@ if (disconnectButton) {
       );
     });
   }
-
+if (disconnectButton) {
+  disconnectButton.style.display =
+    accounts && accounts.length ? 'inline-block' : 'none';
+}
   // Detect network changes
   if (window.ethereum) {
     window.ethereum.on?.('chainChanged', async function (chainId) {
