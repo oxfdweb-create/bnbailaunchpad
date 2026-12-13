@@ -168,7 +168,31 @@ const disconnectButton = document.getElementById('disconnectButton');
   if (walletButton) {
     walletButton.addEventListener('click', connectWallet);
   }
+// Disconnect wallet from the website interface
+if (disconnectButton) {
+  disconnectButton.addEventListener('click', function () {
+    if (balanceRefreshTimer) {
+      clearInterval(balanceRefreshTimer);
+      balanceRefreshTimer = null;
+    }
 
+    const balanceElement = document.getElementById('walletBalance');
+
+    if (balanceElement) {
+      balanceElement.textContent = '';
+      balanceElement.style.display = 'none';
+    }
+
+    if (walletLabel) {
+      walletLabel.textContent = 'Connect Wallet';
+    }
+
+    walletButton?.classList.remove('connected');
+    disconnectButton.style.display = 'none';
+
+    showToast('Wallet disconnected from website interface.');
+  });
+}
   // Detect wallet account changes
   if (window.ethereum) {
     window.ethereum.on?.('accountsChanged', function (accounts) {
