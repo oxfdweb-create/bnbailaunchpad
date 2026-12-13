@@ -153,7 +153,9 @@ const disconnectButton = document.getElementById('disconnectButton');
 
       startBalanceRefresh(accounts[0]);
       walletButton?.classList.add('connected');
-
+if (disconnectButton) {
+  disconnectButton.style.display = 'inline-block';
+}
       showToast('Wallet connected. No transaction was made.');
 
     } catch (error) {
